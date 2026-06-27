@@ -1,0 +1,79 @@
+/* =============================================
+   Atom Loader - CSS
+   Orbiting electrons around a glowing nucleus
+   ============================================= */
+
+.atom-loader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Nucleus */
+.atom-nucleus {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 2;
+  animation: nucleus-pulse 2s ease-in-out infinite;
+}
+
+@keyframes nucleus-pulse {
+  0%, 100% { transform: scale(1);   opacity: 1; }
+  50%       { transform: scale(1.2); opacity: 0.85; }
+}
+
+/* Orbit ring */
+.atom-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: orbit-spin linear infinite;
+  transform-origin: center center;
+}
+
+/* Electron dot sits at top of the ring */
+.atom-electron {
+  position: absolute;
+  top: -5px; /* half of electron size – adjusted via JS */
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  left: 50%;
+}
+
+/* Different 3D tilts for each orbit */
+.orbit-1 { transform: rotateX(70deg) rotateZ(0deg); }
+.orbit-2 { transform: rotateX(70deg) rotateZ(60deg); }
+.orbit-3 { transform: rotateX(70deg) rotateZ(120deg); }
+.orbit-4 { transform: rotateX(70deg) rotateZ(160deg); }
+
+@keyframes orbit-spin {
+  from { transform: rotateX(70deg) rotateZ(var(--orbit-z, 0deg)) rotate(0deg); }
+  to   { transform: rotateX(70deg) rotateZ(var(--orbit-z, 0deg)) rotate(360deg); }
+}
+
+/* Each orbit keeps its own Z tilt during spin */
+.orbit-1 { animation-name: orbit-spin-1; }
+.orbit-2 { animation-name: orbit-spin-2; }
+.orbit-3 { animation-name: orbit-spin-3; }
+.orbit-4 { animation-name: orbit-spin-4; }
+
+@keyframes orbit-spin-1 {
+  from { transform: rotateX(70deg) rotateZ(0deg)   rotate(0deg); }
+  to   { transform: rotateX(70deg) rotateZ(0deg)   rotate(360deg); }
+}
+@keyframes orbit-spin-2 {
+  from { transform: rotateX(70deg) rotateZ(60deg)  rotate(0deg); }
+  to   { transform: rotateX(70deg) rotateZ(60deg)  rotate(360deg); }
+}
+@keyframes orbit-spin-3 {
+  from { transform: rotateX(70deg) rotateZ(120deg) rotate(0deg); }
+  to   { transform: rotateX(70deg) rotateZ(120deg) rotate(360deg); }
+}
+@keyframes orbit-spin-4 {
+  from { transform: rotateX(70deg) rotateZ(160deg) rotate(0deg); }
+  to   { transform: rotateX(70deg) rotateZ(160deg) rotate(360deg); }
+}
